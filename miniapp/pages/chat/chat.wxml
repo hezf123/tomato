@@ -1,0 +1,104 @@
+<view class="container">
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-into-view="{{scrollToId}}" scroll-with-animation>
+    <!-- 欢迎提示 -->
+    <view class="welcome-card" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">🌱</view>
+      <text class="welcome-title">番茄种植助手</text>
+      <view class="welcome-desc">
+        <text>您可以问我任何关于番茄种植的问题</text>
+        <text style="display:block; margin-top:10rpx;">也可以直接发送叶片照片识别病虫害</text>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="message-item" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+      <!-- 用户消息 -->
+      <view class="message-user" wx:if="{{item.isUser}}">
+        <view class="avatar avatar-user">U</view>
+        <view class="message-bubble bubble-user">
+          <!-- 文字消息 -->
+          <text class="message-text" wx:if="{{item.text}}">{{item.text}}</text>
+          <!-- 图片消息 -->
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFit" class="message-image"></image>
+        </view>
+      </view>
+
+      <!-- AI 消息 -->
+      <view class="message-ai" wx:if="{{!item.isUser}}">
+        <view class="avatar avatar-ai">AI</view>
+        <view class="message-bubble bubble-ai">
+          <!-- 识别结果 -->
+          <block wx:if="{{item.detectionResult}}">
+            <view class="detection-result">
+              <text class="result-title">🔍 识别结果</text>
+              <text class="result-summary">{{item.detectionResult.summary}}</text>
+              <view class="detection-list" wx:if="{{item.detectionResult.detections.length > 0}}">
+                <view class="detection-item" wx:for="{{item.detectionResult.detections}}" wx:key="index">
+                  <view class="detection-header">
+                    <text class="disease-name">{{item.class_name_cn}}</text>
+                    <text class="confidence">{{item.confidenceStr}}</text>
+                  </view>
+                  <text class="disease-desc">{{item.description}}</text>
+                </view>
+              </view>
+              <view class="healthy-tip" wx:if="{{item.detectionResult.detections.length === 0}}">
+                <text>✅ 叶片健康，未发现病虫害</text>
+              </view>
+            </view>
+          </block>
+          <!-- 普通文字回复 -->
+          <text class="message-text" wx:if="{{item.text}}">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-message" wx:if="{{isLoading}}">
+      <view class="avatar avatar-ai">AI</view>
+      <view class="message-bubble bubble-ai loading-bubble">
+        <view class="typing-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入框 -->
+  <view class="input-section">
+    <view class="input-toolbar">
+      <!-- 图片上传按钮 -->
+      <view class="toolbar-btn" bindtap="chooseImage">
+        <text class="toolbar-icon">📷</text>
+        <text class="toolbar-text">拍照</text>
+      </view>
+      <view class="toolbar-btn" bindtap="chooseFromAlbum">
+        <text class="toolbar-icon">🖼️</text>
+        <text class="toolbar-text">相册</text>
+      </view>
+    </view>
+    <view class="input-wrapper">
+      <input 
+        class="input-box" 
+        placeholder="输入您的问题，或发送图片识别..." 
+        value="{{inputText}}"
+        bindinput="onInput"
+        confirm-type="send"
+        bindconfirm="sendMessage"
+      />
+      <button class="send-btn" bindtap="sendMessage" disabled="{{(!inputText && !tempImage) || isLoading}}">
+        发送
+      </button>
+    </view>
+    <!-- 已选图片预览 -->
+    <view class="image-preview-bar" wx:if="{{tempImage}}">
+      <view class="preview-item">
+        <image src="{{tempImage}}" mode="aspectFill" class="preview-thumb"></image>
+        <view class="remove-btn" bindtap="removeImage">✕</view>
+      </view>
+      <text class="preview-hint">已选择图片，点击发送进行识别</text>
+    </view>
+  </view>
+</view>

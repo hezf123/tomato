@@ -1,0 +1,92 @@
+<view class="container">
+  <!-- 顶部绿色区域 -->
+  <view class="header-section">
+    <text class="header-title">拍照识别</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-section">
+    <!-- 未选择图片时显示 -->
+    <block wx:if="{{!imagePath}}">
+      <view class="upload-card">
+        <view class="upload-box" bindtap="chooseImage">
+          <text class="upload-icon">📷</text>
+          <text class="upload-title">点击拍照或选择图片</text>
+          <text class="upload-desc">请拍摄清晰的番茄叶片照片</text>
+        </view>
+        
+        <view class="tips-section">
+          <text class="tips-title">📸 拍照技巧</text>
+          <view class="tips-list">
+            <text class="tips-item">• 光线充足，避免阴影</text>
+            <text class="tips-item">• 叶片占满画面中心</text>
+            <text class="tips-item">• 对焦清晰，不要模糊</text>
+            <text class="tips-item">• 尽量拍摄病斑部位</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已选择图片时显示 -->
+    <block wx:if="{{imagePath}}">
+      <!-- 图片预览 -->
+      <view class="preview-card">
+        <image src="{{imagePath}}" mode="aspectFit" class="preview-img"></image>
+        <view class="image-actions">
+          <button class="action-btn" bindtap="retakePhoto">重新拍摄</button>
+          <button class="action-btn primary" bindtap="startDetect" disabled="{{isDetecting}}">
+            {{isDetecting ? '识别中...' : '开始识别'}}
+          </button>
+        </view>
+      </view>
+
+      <!-- 识别结果 -->
+      <block wx:if="{{result}}">
+        <view class="result-card">
+          <view class="result-header">
+            <text class="result-title">识别结果</text>
+            <text class="result-time">{{result.time}}</text>
+          </view>
+          
+          <view class="result-summary">{{result.summary}}</view>
+          
+          <view class="detection-list" wx:if="{{result.detections.length > 0}}">
+            <view class="detection-item" wx:for="{{result.detections}}" wx:key="index">
+              <view class="detection-header">
+                <text class="disease-name">{{item.class_name_cn}}</text>
+                <text class="confidence">{{item.confidenceStr}}</text>
+              </view>
+              <view class="disease-desc">{{item.description}}</view>
+              <view class="treatment-section">
+                <text class="treatment-title">🌿 防治建议</text>
+                <text class="treatment-content">{{item.treatment}}</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="healthy-tip" wx:if="{{result.detections.length === 0}}">
+            <text class="healthy-icon">✅</text>
+            <view class="healthy-text">
+              <text>您的番茄叶片健康状况良好！</text>
+              <text style="display:block; margin-top:10rpx;">继续保持良好的种植管理。</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 咨询助手按钮 -->
+        <button class="consult-btn" bindtap="goToChat" wx:if="{{result.detections.length > 0}}">
+          <text>💬 咨询智能助手</text>
+        </button>
+      </block>
+    </block>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-mask" wx:if="{{isDetecting}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">AI识别中...</text>
+      <text class="loading-subtext">正在分析叶片图像</text>
+    </view>
+  </view>
+</view>

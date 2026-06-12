@@ -1,0 +1,32 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{historyList.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无识别记录</text>
+    <text class="empty-desc">快去拍照识别吧！</text>
+  </view>
+
+  <!-- 历史列表 -->
+  <view class="history-list" wx:if="{{historyList.length > 0}}">
+    <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="viewDetail" data-item="{{item}}">
+      <image class="history-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="history-info">
+        <view class="history-header">
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <text class="history-summary">{{item.summary}}</text>
+        <view class="disease-tags">
+          <text class="disease-tag" wx:for="{{item.detections}}" wx:key="index" wx:for-item="det">
+            {{det.class_name_cn}}
+          </text>
+        </view>
+      </view>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <!-- 清除按钮 -->
+  <view class="clear-section" wx:if="{{historyList.length > 0}}">
+    <button class="clear-btn" bindtap="clearHistory">清除全部记录</button>
+  </view>
+</view>

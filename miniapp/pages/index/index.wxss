@@ -1,0 +1,231 @@
+/* 首页样式 - 浅绿渐变背景 */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 30%, #ffffff 100%);
+  padding: 0 32rpx 60rpx;
+}
+
+/* 顶部标题区域 */
+.header-section {
+  padding: 80rpx 0 60rpx;
+  text-align: center;
+}
+
+.banner-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.banner-title {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #2e7d32;
+  margin-bottom: 16rpx;
+  letter-spacing: 4rpx;
+}
+
+.banner-subtitle {
+  font-size: 28rpx;
+  color: #66bb6a;
+  font-weight: 500;
+}
+
+/* 主功能卡片 */
+.main-card {
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(76, 175, 80, 0.15);
+}
+
+.detect-btn {
+  background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+  border-radius: 24rpx;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12rpx 40rpx rgba(76, 175, 80, 0.35);
+  margin-bottom: 28rpx;
+}
+
+.detect-btn:active {
+  transform: scale(0.98);
+}
+
+.detect-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.detect-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+.detect-hint {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.9);
+}
+
+/* 快捷功能 */
+.quick-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-radius: 20rpx;
+  padding: 28rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.quick-btn:last-child {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.quick-btn:active {
+  transform: scale(0.96);
+}
+
+.quick-icon {
+  font-size: 48rpx;
+}
+
+.quick-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #424242;
+}
+
+/* 信息卡片 */
+.info-card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2e7d32;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.card-icon {
+  font-size: 36rpx;
+}
+
+/* 病虫害网格 */
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.disease-item {
+  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  border: 2rpx solid #e8e8e8;
+}
+
+.disease-item:active {
+  background: #eeeeee;
+}
+
+.disease-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.disease-info {
+  flex: 1;
+}
+
+.disease-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+  display: block;
+}
+
+.disease-desc {
+  font-size: 22rpx;
+  color: #757575;
+  display: block;
+}
+
+/* 步骤列表 */
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 16rpx;
+}
+
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #66bb6a 0%, #4CAF50 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+}
+
+.step-text {
+  font-size: 28rpx;
+  color: #424242;
+  font-weight: 500;
+}
+
+/* 底部提示 */
+.footer-tips {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #9e9e9e;
+}

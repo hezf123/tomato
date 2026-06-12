@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 顶部绿色区域 -->
+  <view class="header-section">
+    <text class="banner-icon">🌿</text>
+    <text class="banner-title">番茄病虫害识别</text>
+    <text class="banner-subtitle">AI智能识别 · 科学防治</text>
+  </view>
+
+  <!-- 主功能卡片 - 悬浮在顶部下方 -->
+  <view class="main-card">
+    <view class="detect-btn" bindtap="goToDetect">
+      <text class="detect-icon">📷</text>
+      <text class="detect-text">拍照识别</text>
+      <text class="detect-hint">点击开始识别</text>
+    </view>
+
+    <!-- 快捷功能 -->
+    <view class="quick-actions">
+      <view class="quick-btn" bindtap="goToChat">
+        <text class="quick-icon">💬</text>
+        <text class="quick-text">智能助手</text>
+      </view>
+      <view class="quick-btn" bindtap="goToHistory">
+        <text class="quick-icon">📋</text>
+        <text class="quick-text">识别记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-section">
+    <!-- 支持的病虫害 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="card-icon">🌱</text>
+        <text>支持的病虫害</text>
+      </view>
+      <view class="disease-grid">
+        <view class="disease-item" wx:for="{{diseases}}" wx:key="id">
+          <view class="disease-icon">{{item.icon}}</view>
+          <view class="disease-info">
+            <text class="disease-name">{{item.name}}</text>
+            <text class="disease-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="info-card">
+      <view class="card-title">
+        <text class="card-icon">📖</text>
+        <text>使用说明</text>
+      </view>
+      <view class="step-list">
+        <view class="step-item">
+          <view class="step-num">1</view>
+          <text class="step-text">点击拍照识别按钮</text>
+        </view>
+        <view class="step-item">
+          <view class="step-num">2</view>
+          <text class="step-text">拍摄番茄叶片照片</text>
+        </view>
+        <view class="step-item">
+          <view class="step-num">3</view>
+          <text class="step-text">等待AI分析识别</text>
+        </view>
+        <view class="step-item">
+          <view class="step-num">4</view>
+          <text class="step-text">查看结果和防治建议</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tips">
+    <text class="tips-text">💡 提示：拍照时确保光线充足，叶片清晰可见</text>
+  </view>
+</view>
